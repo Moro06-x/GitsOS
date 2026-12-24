@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitSOS — Git Emergency Rescue</title>
+<meta name="description" content="GitSOS is a Git emergency rescue tool: paste a terminal error or pick what happened, then follow a safe step-by-step rescue plan with copyable commands.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23e5484d'/%3E%3Cpath d='M50 22v56M22 50h56' stroke='white' stroke-width='16' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="GitSOS home">
+    <span class="brand-mark" aria-hidden="true">+</span>
+    <span>Git<strong>SOS</strong></span>
+  </a>
+  <nav class="topnav">
+    <a href="#diagnose">Diagnose</a>
+    <a href="#plans">Rescue plans</a>
+    <a href="https://github.com/Moro06-x/gitsos" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="pulse-dot"></span> Git emergency room · open 24/7</p>
+      <h1>What happened?</h1>
+      <p class="lede">Committed to the wrong branch? Deleted something precious? Merge exploded?
+      Don't panic and don't type random commands. Pick the disaster — or paste the error —
+      and follow a calm, safe rescue plan.</p>
+      <div class="hero-stats">
+        <div><strong id="stat-plans">16</strong><span>rescue plans</span></div>
+        <div><strong>6</strong><span>disaster categories</span></div>
+        <div><strong>100%</strong><span>local &amp; private</span></div>
+      </div>
+    </div>
+    <div class="hero-card" id="diagnose">
+      <h2>🩺 Paste your terminal error</h2>
+      <p>GitSOS pattern-matches common Git errors and takes you straight to the right rescue.</p>
+      <label class="sr-only" for="error-input">Terminal error</label>
+      <textarea id="error-input" rows="5" spellcheck="false"
+        placeholder="! [rejected]        main -> main (non-fast-forward)&#10;error: failed to push some refs to 'https://github.com/you/repo.git'"></textarea>
+      <div class="diagnose-row">
+        <button id="diagnose-btn" class="btn btn-primary" type="button">Diagnose</button>
+        <button id="diagnose-clear" class="btn btn-ghost" type="button">Clear</button>
+      </div>
+      <p id="diagnose-result" class="diagnose-result" role="status" aria-live="polite"></p>
+      <div class="examples">
+        <span>Try:</span>
+        <button type="button" class="chip" data-example="rejected">push rejected</button>
+        <button type="button" class="chip" data-example="conflict">merge conflict</button>
+        <button type="button" class="chip" data-example="detached">detached HEAD</button>
+        <button type="button" class="chip" data-example="permission">permission denied</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="vars panel" aria-labelledby="vars-title">
+    <div>
+      <h2 id="vars-title">Your details</h2>
+      <p>Fill these once — every command below updates live. Nothing leaves your browser.</p>
+    </div>
+    <div class="vars-grid">
+      <label>Branch
+        <input id="var-branch" type="text" value="main" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Other branch
+        <input id="var-other" type="text" value="feature" autocomplete="off" spellcheck="false">
+      </label>
+      <label>File
+        <input id="var-file" type="text" value="src/app.js" autocomplete="off" spellcheck="false">
+      </label>
+      <label>Commit hash
+        <input id="var-hash" type="text" value="abc1234" autocomplete="off" spellcheck="false">
+      </label>
+    </div>
+  </section>
+
+  <section id="plans" class="plans-section">
+    <div class="section-head">
+      <div>
+        <h2>Rescue plans</h2>
+        <p>Every plan starts with a safety backup, warns you before anything destructive,
+        and ends with a verify step and an escape hatch.</p>
+      </div>
+      <label class="search">Search plans
+        <input id="plan-search" type="search" placeholder="e.g. deleted branch, secret, stash…">
+      </label>
+    </div>
+    <div id="category-filters" class="filters" role="group" aria-label="Filter by category"></div>
+    <div id="plan-grid" class="plan-grid"></div>
+    <p id="no-results" class="no-results" hidden>No rescue plan matches that. Try “branch”, “push”, “stash”, or paste the error above.</p>
+  </section>
+
+  <section id="plan-detail" class="plan-detail" hidden aria-live="polite"></section>
+
+  <section class="panel golden-rules">
+    <h2>Golden rules of Git first aid</h2>
+    <ol>
+      <li><strong>Stop typing.</strong> Random commands make small messes big.</li>
+      <li><strong>Make a backup branch first:</strong> <code>git branch backup-before-rescue</code></li>
+      <li><strong>Committed work is almost never lost.</strong> <code>git reflog</code> remembers where HEAD has been.</li>
+      <li><strong>Read before you force.</strong> Anything with <code>--force</code>, <code>--hard</code>, or <code>-D</code> deserves a breath.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>GitSOS — built for the moment your stomach drops. 100% local: no account, no tracking, no server.</p>
+  <p><a href="https://github.com/Moro06-x/gitsos" target="_blank" rel="noopener">github.com/Moro06-x/gitsos</a> · GPL-3.0</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
